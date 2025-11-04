@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us  - RS Equipments</title>
+
+  <!-- Link to External CSS -->
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+<!-- This is where header will be loaded -->
+  <div id="header"></div>
+
+  
+
+  <!-- Script to load header.html -->
+  <script>
+    fetch("header.html") // Make sure header.html is in the same folder
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("header").innerHTML = data;
+
+        // Re-run header JS (hamburger menu) after content loads
+        const hamburger = document.getElementById("hamburger");
+        const siteNav = document.getElementById("siteNav");
+        const overlay = document.getElementById("menuOverlay");
+
+        hamburger.addEventListener("click", function () {
+          hamburger.classList.toggle("open");
+          siteNav.classList.toggle("active");
+          overlay.classList.toggle("visible");
+        });
+
+        overlay.addEventListener("click", function () {
+          hamburger.classList.remove("open");
+          siteNav.classList.remove("active");
+          overlay.classList.remove("visible");
+        });
+
+        document.querySelectorAll(".site-nav a").forEach((link) => {
+          link.addEventListener("click", function () {
+            hamburger.classList.remove("open");
+            siteNav.classList.remove("active");
+            overlay.classList.remove("visible");
+          });
+        });
+      });
+  </script>
+
+
+
+  <!-- ===============================
+       Contact Us Section
+       =============================== -->
+  <section class="contact-section">
+    <div class="container contact-wrapper">
+
+      <!-- Left Side: Contact Information -->
+      <div class="contact-info">
+        <h2>Contact our friendly team</h2>
+        <p>
+          Whether you have questions, need product details, or want to discuss equipment requirements for your hospital or clinic, our team is ready to assist.
+        </p>
+        <p>
+          Reach out to us today—let’s work together to equip your healthcare facility with reliable, high-quality medical solutions.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="icon">🕒</div>
+            <h4>Working</h4>
+            <p>Mon–Fri from 9 AM – 9 PM</p>
+          </div>
+
+          <div class="info-box">
+            <div class="icon">📞</div>
+            <h4>Call Us</h4>
+            <p>+91 9375754986</p>
+          </div>
+
+          <div class="info-box">
+            <div class="icon">💬</div>
+            <h4>Chat With Support</h4>
+            <p>support@rsequipment.com</p>
+          </div>
+
+          <div class="info-box">
+            <div class="icon">📍</div>
+            <h4>Visit Us</h4>
+            <p>Visit our office HQ.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Contact Form -->
+      <div class="contact-form">
+        <h3>Get In Touch</h3>
+
+        <form action="#" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name*</label>
+              <input type="text" id="name" name="name" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address*</label>
+              <input type="email" id="email" name="email" placeholder="Your Email" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number*</label>
+            <input type="text" id="phone" name="phone" placeholder="Your Phone No." required>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location*</label>
+            <input type="text" id="location" name="location" placeholder="Address / City" required>
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" name="company" placeholder="Organization Name">
+          </div>
+
+          <button type="submit" class="submit-btn">Submit</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+
+
+<!-- ===============================
+     Our Location Section
+=============================== -->
+<section class="location-section">
+  <div class="container location-wrapper">
+
+    <!-- Left: Google Map -->
+    <div class="location-map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.544785264287!2d72.892083!3d19.067344!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c63c3bb5cf7d%3A0x1c943b7b703272ee!2sR.S.%20Equipments!5e0!3m2!1sen!2sin!4v1698765432100!5m2!1sen!2sin"
+        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+
+    <!-- Right: Office Info -->
+    <div class="location-info">
+      <h3>Our Location</h3>
+      <h2>Connecting Near and Far</h2>
+
+      <div class="office-details">
+        <div class="office">
+          <h4>Head Office :</h4>
+          <p>
+            Ghatkopar - Mahul Rd, behind K.P. Gupta Stores, Gulshan Baug,<br>
+            Chembur West, Jyothi Nagar, Chembur,<br>
+            Mumbai, Maharashtra 400089
+          </p>
+        </div>
+
+        <div class="office">
+          <h4>Regional Office :</h4>
+          <p>
+            Shop No 1, Adhinath Apartment,<br>
+            Plot No 741–743, Sector 1, Shiravane,<br>
+            Nerul, Navi Mumbai, Maharashtra 400706
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Emergency Support & Home Delivery Section -->
+<section class="support-section">
+  <div class="container">
+    <h2>Emergency Support & Home Delivery</h2>
+    <p class="subtext">
+      We understand medical needs don’t follow a schedule. That’s why we offer:
+    </p>
+
+    <div class="support-row">
+      <div class="support-item">
+        <div class="support-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/1041/1041916.png" alt="Delivery icon">
+        </div>
+        <h3>Delivery</h3>
+        <p>Same-day delivery in Navi Mumbai (Nerul, Chembur & surrounding)</p>
+      </div>
+
+      <div class="support-item">
+        <div class="support-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/724/724715.png" alt="Support icon">
+        </div>
+        <h3>Support</h3>
+        <p>24/7 support line for urgent equipment needs</p>
+      </div>
+
+      <div class="support-item">
+        <div class="support-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/565/565547.png" alt="Guidance icon">
+        </div>
+        <h3>Guidance</h3>
+        <p>On-site setup and instructions from trained professionals</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- FOOTER -->
+  <div id="footer-placeholder"></div>
+  <script>
+    fetch('footer.html')
+      .then(res => res.text())
+      .then(data => document.getElementById('footer-placeholder').innerHTML = data)
+      .catch(error => console.error('Error loading footer:', error));
+  </script>
+
+
+</body>
+</html>

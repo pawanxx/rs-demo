@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ================================
+       META & TITLE
+       ================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - RS Equipments</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- MAIN CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+ <!-- This is where header will be loaded -->
+  <div id="header"></div>
+
+ 
+
+  <!-- Script to load header.html -->
+  <script>
+    fetch("header.html") // Make sure header.html is in the same folder
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("header").innerHTML = data;
+
+        // Re-run header JS (hamburger menu) after content loads
+        const hamburger = document.getElementById("hamburger");
+        const siteNav = document.getElementById("siteNav");
+        const overlay = document.getElementById("menuOverlay");
+
+        hamburger.addEventListener("click", function () {
+          hamburger.classList.toggle("open");
+          siteNav.classList.toggle("active");
+          overlay.classList.toggle("visible");
+        });
+
+        overlay.addEventListener("click", function () {
+          hamburger.classList.remove("open");
+          siteNav.classList.remove("active");
+          overlay.classList.remove("visible");
+        });
+
+        document.querySelectorAll(".site-nav a").forEach((link) => {
+          link.addEventListener("click", function () {
+            hamburger.classList.remove("open");
+            siteNav.classList.remove("active");
+            overlay.classList.remove("visible");
+          });
+        });
+      });
+  </script>
+
+
+  <!-- ABOUT BANNER -->
+  <section class="about-banner">
+    <div class="banner-bg" style="background-image: url('images/about.jpg');"></div>
+    <div class="banner-overlay">
+      <div class="banner-content">
+        <h1>Supportive Care Starts with the Right Equipment</h1>
+        <h3>Reliable Medical Equipment for Every Need</h3>
+        <p>From hospital beds to wheelchairs — comfort, safety, and care delivered to you</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about-section">
+    <div class="container">
+      <!-- Left Column -->
+      <div class="about-text">
+        <h2>Who We Are</h2>
+        <div class="underline"></div>
+        <p><span class="dropcap">E</span>stablished in 2015, <strong>RS Equipment</strong> is a trusted name in Navi Mumbai, providing essential medical and hospitality equipment for patients, caregivers, and healthcare professionals.</p>
+        <p>With branches in Nerul and Chembur, we serve a wide area with timely and dependable support.</p>
+      </div>
+
+      <!-- Right Column -->
+      <div class="about-image">
+        <img src="images/about1.jpg" alt="Medical Equipment or Hospital" />
+      </div>
+    </div>
+  </section>
+
+<!-- Mission Section -->
+<section class="mission-section">
+  <div class="container mission-wrapper">
+    
+    <!-- Left Side: Image -->
+    <div class="mission-image">
+      <img src="images/about2.jpg" alt="Medical care on hand">
+    </div>
+
+    <!-- Right Side: Content -->
+    <div class="mission-content">
+      <h2>Our Mission</h2>
+      <div class="underline"></div>
+      <p>We’re driven by a commitment to serve with empathy, speed, and reliability.</p>
+      <p>We understand the urgency of care,</p>
+      <p>and that’s why we focus on quick response,</p>
+      <p>affordable pricing, and personalized service —</p>
+      <p>every single time.</p>
+    </div>
+
+  </div>
+</section>
+
+  </div>
+</section>
+
+
+
+
+<!-- What We Offer & Why Choose Us Section -->
+<section class="offer-choose-section">
+  <div class="container offer-choose-wrapper">
+
+    <!-- Left Column: What We Offer -->
+    <div class="offer-column">
+      <h2>What We Offer</h2>
+      <div class="underline"></div>
+
+      <p>We supply a wide range of hospital-grade equipment to improve mobility, comfort, and care. Our product offerings include:</p>
+
+      <ul>
+        <li>Hospital Beds (Manual & Electric)</li>
+        <li>Wheelchairs (Standard & Commode)</li>
+        <li>Commode Chairs</li>
+        <li>Walkers & Walking Aids</li>
+        <li>Suction Machines & Oxygen Concentrators</li>
+        <li>Air Mattresses & Accessories</li>
+      </ul>
+
+      <p>Whether for short-term recovery or long-term care, we ensure every product is clean, tested, and ready to use.</p>
+    </div>
+
+    <!-- Right Column: Why Choose RS Equipment -->
+    <div class="choose-column">
+      <h2>Why Choose RS Equipment</h2>
+      <div class="underline"></div>
+
+      <p>Because quality care starts with the right equipment and a team you can trust.</p>
+
+      <ul>
+        <li>Fast & reliable delivery across Navi Mumbai —<br> we ensure timely delivery and setup so you get the equipment you need, exactly when you need it.</li>
+        <li>Flexible rental & purchase options — <br> what suits you best with our affordable plans.</li>
+        <li>Hygienic, quality-assured equipment —<br> thoroughly sanitized, tested, and maintained to meet the highest standards.</li>
+        <li>Compassionate & Responsive Support — <br>
+              team is here to assist with care, respect, and a genuine human touch — every step of the way.</li>
+          <li>Trusted by Families & Professionals Since 2015<br>
+With over 9 years of experience, we’ve built our reputation on reliability, integrity, and service excellence.</li>
+         <P>We don’t just provide equipment — we deliver comfort, dignity, and peace of mind</P>    
+
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+  <!-- FOOTER -->
+  <div id="footer-placeholder"></div>
+  <script>
+    fetch('footer.html')
+      .then(res => res.text())
+      .then(data => document.getElementById('footer-placeholder').innerHTML = data)
+      .catch(error => console.error('Error loading footer:', error));
+  </script>
+
+</body>
+</html>

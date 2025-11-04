@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RS Equipments | Hospital Equipment Supplier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- This is where header will be loaded -->
+  <div id="header"></div>
+
+  <main style="padding-top: 100px; text-align: center;">
+    <h1>About RS Equipment</h1>
+    <p>We provide the best industrial products for your needs.</p>
+  </main>
+
+  <!-- Script to load header.html -->
+  <script>
+    fetch("header.html") // Make sure header.html is in the same folder
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("header").innerHTML = data;
+
+        // Re-run header JS (hamburger menu) after content loads
+        const hamburger = document.getElementById("hamburger");
+        const siteNav = document.getElementById("siteNav");
+        const overlay = document.getElementById("menuOverlay");
+
+        hamburger.addEventListener("click", function () {
+          hamburger.classList.toggle("open");
+          siteNav.classList.toggle("active");
+          overlay.classList.toggle("visible");
+        });
+
+        overlay.addEventListener("click", function () {
+          hamburger.classList.remove("open");
+          siteNav.classList.remove("active");
+          overlay.classList.remove("visible");
+        });
+
+        document.querySelectorAll(".site-nav a").forEach((link) => {
+          link.addEventListener("click", function () {
+            hamburger.classList.remove("open");
+            siteNav.classList.remove("active");
+            overlay.classList.remove("visible");
+          });
+        });
+      });
+  </script>
+
+
+<!-- HERO SLIDER -->
+<section class="hero-slider">
+  <div class="slides-container">
+    <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1500&q=80');">
+      <div class="slide-content">
+        <h1>Welcome to <span>RS Equipments</span></h1>
+        <h2>Comfort & Care Combined</h2>
+        <p>High-quality hospital beds, wheelchairs, and medical equipment designed for comfort, safety, and professional healthcare use.</p>
+        <a href="#products" class="btn-outline">Explore Products</a>
+      </div>
+    </div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1500&q=80');">
+      <div class="slide-content">
+        <h1>Trusted by <span>Hospitals & Clinics</span></h1>
+        <h2>Functional Design, Trusted Care.</h2>
+        <p>Durable, hygienic hospital furniture tailored for patient care, comfort, and efficient healthcare environments.</p>
+        <a href="#about" class="btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1519985176271-adb1088fa94c?auto=format&fit=crop&w=1500&q=80');">
+      <div class="slide-content">
+        <h1>Excellence in <span>Medical Solutions</span></h1>
+        <h2>Empowering Mobility Solutions</h2>
+        <p>Ergonomic wheelchairs designed to enhance comfort, independence, and quality of life.</p>
+        <a href="#contact" class="btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-placeholder"></div>
+<script>
+  fetch('footer.html')
+    .then(res => res.text())
+    .then(data => document.getElementById('footer-placeholder').innerHTML = data)
+    .catch(err => console.error('Error loading footer:', err));
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

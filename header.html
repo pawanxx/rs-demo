@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RS Equipment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================= RESET ========================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f7f7f7;
+      color: #333;
+    }
+
+    /* ========================= HEADER ========================= */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    .header-container {
+      max-width: 1300px;
+      margin: auto;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ========================= LOGO ========================= */
+    .logo a {
+      color: #fff;
+      font-size: clamp(1.5rem, 2vw, 1.8rem);
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    /* Hide mobile search on desktop */
+    .mobile-search {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .mobile-search {
+        display: flex;
+      }
+    }
+
+    /* ========================= NAVIGATION ========================= */
+    nav {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      height: 2px;
+      width: 0;
+      background: #00bfff;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ========================= SEARCH BOX (DESKTOP ONLY) ========================= */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 30px;
+      padding: 6px 12px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 0.95rem;
+      width: 160px;
+    }
+
+    .search-box input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .search-box button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    /* ========================= HAMBURGER ========================= */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 2000;
+    }
+
+    .hamburger span {
+      width: 26px;
+      height: 3px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: all 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* ✅ Added: make hamburger black when menu is open */
+    .hamburger.open span {
+      background: #000000;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* ========================= MOBILE MENU ========================= */
+    @media (max-width: 900px) {
+      .hamburger {
+        display: flex;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        max-width: 340px;
+        height: 100vh;
+        background: #ffffff;
+        flex-direction: column;
+        padding: 25px;
+        transition: left 0.35s ease;
+        box-shadow: 3px 0 12px rgba(0, 0, 0, 0.2);
+        z-index: 1500;
+      }
+
+      nav.active {
+        left: 0;
+      }
+
+      .mobile-search {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        background: #f0f0f0;
+        border-radius: 25px;
+        padding: 8px 12px;
+        margin-bottom: 25px;
+      }
+
+      .mobile-search input {
+        border: none;
+        background: transparent;
+        outline: none;
+        font-size: 1rem;
+        width: 100%;
+      }
+
+      .mobile-search button {
+        border: none;
+        background: none;
+        cursor: pointer;
+        color: #00bfff;
+        font-size: 1.2rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      nav a {
+        color: #111;
+        font-size: 1.05rem;
+        padding: 8px 0;
+        display: block;
+        width: 100%;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: #00bfff;
+      }
+
+      .search-box {
+        display: none;
+      }
+
+      .logo {
+        flex: 1;
+        text-align: center;
+      }
+
+      .menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1400;
+        display: none;
+      }
+
+      .menu-overlay.visible {
+        display: block;
+      }
+    }
+
+    /* ========================= BODY OFFSET ========================= */
+    main {
+      padding-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <!-- Hamburger -->
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Logo -->
+    <div class="logo">
+      <a href="index.html">RS Equipment</a>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="siteNav" role="navigation" aria-label="Main menu">
+      <div class="mobile-search">
+        <input type="text" placeholder="Search products..." />
+        <button>&#128269;</button>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <!-- Desktop Search -->
+    <div class="search-box">
+      <input type="text" placeholder="Search products..." />
+      <button>&#128269;</button>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+</header>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const hamburger = document.getElementById("hamburger");
+    const siteNav = document.getElementById("siteNav");
+    const overlay = document.getElementById("menuOverlay");
+
+    const toggleMenu = () => {
+      hamburger.classList.toggle("open");
+      siteNav.classList.toggle("active");
+      overlay.classList.toggle("visible");
+    };
+
+    hamburger.addEventListener("click", toggleMenu);
+    overlay.addEventListener("click", toggleMenu);
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", toggleMenu);
+    });
+    hamburger.addEventListener("keypress", e => {
+      if (e.key === "Enter") toggleMenu();
+    });
+  });
+</script>
+
+</body>
+</html>

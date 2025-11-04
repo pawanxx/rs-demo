@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; }
+  input { margin: 5px; padding: 5px; }
+  button { padding: 5px 10px; margin-left: 5px; }
+</style>
+</head>
+<body>
+<h1>Admin Panel</h1>
+
+<form id="productForm">
+  <input id="name" placeholder="Product Name" required />
+  <input id="price" placeholder="Price" type="number" required />
+  <input id="image" placeholder="Image URL" required />
+  <button type="submit">Add Product</button>
+</form>
+
+<h2>All Products</h2>
+<ul id="productList"></ul>
+
+<script>
+const API = 'https://YOUR_PROJECT.mockapi.io/products'; // Replace with your MockAPI endpoint
+
+// Load products
+async function loadProducts() {
+  const res = await fetch(API);
+  const products = await res.json();
+  const list = document.getElementById('productList');
+  list.innerHTML = products.map(p => `
+    <li>
+      ${p.name} - ₹${p.price} 
+      <button onclick="deleteProduct('${p.id}')">Delete</button>
+    </li>
+  `).join('');
+}
+
+// Add product
+document.getElementById('productForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const product = {
+    name: document.getElementById('name').value,
+    price: document.getElementById('price').value,
+    image: document.getElementById('image').value
+  };
+  await fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(product)
+  });
+  e.target.reset();
+  loadProducts();
+});
+
+// Delete product
+async function deleteProduct(id) {
+  await fetch(`${API}/${id}`, { method: 'DELETE' });
+  loadProducts();
+}
+
+loadProducts();
+</script>
+</body>
+</html>
